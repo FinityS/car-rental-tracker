@@ -1,58 +1,38 @@
 # Car Rental Tracker
 
-A modern, responsive web application built with Next.js for tracking personal car rentals, managing tolls, and monitoring revenue.
+[Try the interactive demo](https://rental-tracker-showcase.returnoffinity.chatgpt.site) · Synthetic data only. Try importing a sample batch to see how charges are matched to rentals.
 
-I made this using Antigravity and Gemini Pro, to practice AI development and to help me with my rental tracking needs.
+A personal dashboard for tracking car rentals, payments, and tolls. Import a toll CSV to match charges to rentals by transaction time, then review unmatched charges separately.
 
-## Features
+Built with assistance from Antigravity and Gemini Pro to organize my own rentals.
 
-### 📊 Dashboard
-- **Revenue Overview**: Real-time calculation of total revenue including rentals and tolls.
-- **Visual Analytics**: Beautiful, responsive layout with glassmorphism design elements.
-- **Recent Activity**: Quick view of recent rentals and their status.
+## Stack
 
-### 🚗 Rental Management
-- **Detailed Tracking**: Record renter name, car model, dates, times, and amounts.
-- **Automatic Calculations**: System automatically handles toll associations and total cost calculations.
+Next.js 16 (App Router), React 19, Prisma 5, PostgreSQL, and Tailwind CSS.
 
-### 🛣️ Tolls Management
-- **CSV Upload**: Easily import toll data from CSV files.
-- **Automatic Matching**: Smart algorithm matches tolls to specific rentals based on date and time.
-- **Unmatched Tolls**: Tracks unmatched tolls for future assignment.
-- **Mobile Friendly**: Card-based view for easy management on mobile devices.
+## Run locally
 
-### 📱 Responsive Design
-- **Mobile First**: Fully responsive interface that works seamlessly on desktop, tablet, and mobile.
-- **Smart Navigation**: Sidebar navigation on desktop, collapsible drawer on mobile.
+Use Node.js 20.9 or newer and an empty PostgreSQL database dedicated to development. Create a `.env` file in the project root:
 
-## Tech Stack
-
-- **Framework**: [Next.js 14](https://nextjs.org/) (App Router)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Font**: [Outfit](https://fonts.google.com/specimen/Outfit)
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
+```dotenv
+STORAGE_DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/rental_tracker"
+STORAGE_DATABASE_URL_UNPOOLED="postgresql://USER:PASSWORD@localhost:5432/rental_tracker"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm ci
+npx prisma db push
+npm run dev
+```
 
-## Project Structure
+Open [localhost:3000](http://localhost:3000). Both database URLs can be the same for a local PostgreSQL instance without connection pooling. If your hosted provider uses pooling, use its direct connection URL for `STORAGE_DATABASE_URL_UNPOOLED`. Use `prisma db push` here only on an empty local database.
 
-- `/app`: Main application code (App Router)
-  - `/components`: Reusable UI components and feature-specific logic
-  - `/lib`: Utility functions and server actions
-  - `/tolls`: Toll management page
-  - `/rentals`: Rental management page
-- `/public`: Static assets
+## Project structure
 
-## License
+- `app/`: dashboard, rental and toll views, and UI components
+- `app/lib/`: Prisma client, server actions, and CSV parsing
+- `prisma/schema.prisma`: rental, toll, and ticket data models
 
-This project is licensed under the MIT License.
+## Data and deployment
+
+Use only synthetic data in demos and test fixtures. Keep real records, toll exports, local databases, and credentials out of Git. The app itself does not provide sign-in. Any deployment connected to real records must have separate access protection.
