@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# Keep local rental data and exports out of Git.
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.csv
+!/fixtures/synthetic-tolls.csv
+/app/data/rentals.json
+/app/data/unmatched_tolls.json
