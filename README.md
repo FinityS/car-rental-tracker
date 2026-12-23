@@ -61,9 +61,3 @@ The CSV smoke check runs the real parser against [a synthetic fixture](fixtures/
 - `app/lib/` — Prisma client, server actions and CSV parser
 - `prisma/schema.prisma` — rental, toll and ticket models
 - `fixtures/` and `test_parser.js` — synthetic CSV and parser smoke check
-
-## Data and deployment
-
-This is a personal-use application, not a multi-tenant rental platform. Matching currently uses rental time windows; overlapping rentals and multi-vehicle matching need explicit rules and additional tests. The app has no built-in sign-in. Any deployment connected to real records must have separate access protection.
-
-Keep real records, toll exports, local databases and credentials out of Git. Use only synthetic data for demonstrations and tests.
